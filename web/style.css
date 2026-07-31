@@ -1,0 +1,18 @@
+body {
+  font-family: sans-serif;
+  margin: 1rem;
+}
+
+#comment-list {
+  list-style: none;
+  padding: 0;
+  margin-top: 1rem;
+  border-top: 1px solid #ccc;
+}
+
+#comment-list li {
+  padding: 0.5rem 0;
+  border-bottom: 1px solid #ccc;
+  white-space: pre-wrap;
+  word-break: break-word;
+}

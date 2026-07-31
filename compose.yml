@@ -1,0 +1,24 @@
+services:
+  nginx:
+    build:
+      context: .
+      dockerfile: dockerfile
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./web:/usr/share/nginx/html
+      - ./admin:/usr/share/nginx/html/admin
+    depends_on:
+      - api
+
+  api:
+    build:
+      context: ./server
+    volumes:
+      - api-data:/app/data
+    environment:
+      - IP_HASH_SECRET=secret
+
+volumes:
+  api-data:
