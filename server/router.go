@@ -25,14 +25,21 @@ func setupRouter() *gin.Engine {
 	{
 		rooms := api.Group("/rooms")
 		rooms.GET("", handler.ListRooms)
-		rooms.POST("", handler.CreateRoom)
 		rooms.GET("/:roomId", handler.GetRoom)
-		rooms.DELETE("/:roomId", handler.DeleteRoom)
 
 		chats := rooms.Group("/:roomId/chats")
 		chats.GET("", handler.GetChats)
 		chats.POST("", handler.PostChat)
 		chats.DELETE("/:chatId", handler.DeleteChat)
+
+		// 管理者用API。nginx側で/api/admin/にBasic認証をかけて保護する想定
+		admin := api.Group("/admin")
+		{
+			adminRooms := admin.Group("/rooms")
+			adminRooms.POST("", handler.CreateRoom)
+			adminRooms.DELETE("/:roomId", handler.DeleteRoom)
+			adminRooms.DELETE("/:roomId/chats/:chatId", handler.AdminDeleteChat)
+		}
 	}
 
 	return router
