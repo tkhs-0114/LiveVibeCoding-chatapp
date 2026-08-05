@@ -9,6 +9,7 @@ services:
     volumes:
       - ./web:/usr/share/nginx/html
       - ./admin:/usr/share/nginx/html/admin
+      - /etc/letsencrypt:/etc/letsencrypt:ro
     depends_on:
       - api
 

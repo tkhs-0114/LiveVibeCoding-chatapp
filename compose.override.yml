@@ -1,0 +1,22 @@
+services:
+  nginx:
+    # 本番用の /etc/letsencrypt バインドマウントを、自己署名証明書用の名前付きボリュームで上書き
+    volumes:
+      - local-certs:/etc/letsencrypt
+    # 初回起動時に自己署名証明書が無ければ生成してからnginxを起動
+    command:
+      - sh
+      - -c
+      - |
+        set -e
+        DIR=/etc/letsencrypt/live/oit-chat.h-x-s.dev
+        if [ ! -f "$$DIR/fullchain.pem" ]; then
+          mkdir -p "$$DIR"
+          openssl req -x509 -nodes -days 3650 -newkey rsa:2048 \
+            -keyout "$$DIR/privkey.pem" -out "$$DIR/fullchain.pem" \
+            -subj "/CN=localhost"
+        fi
+        exec nginx -g "daemon off;"
+
+volumes:
+  local-certs:
