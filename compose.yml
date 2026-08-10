@@ -8,7 +8,7 @@ services:
       - "443:443"
     volumes:
       - ./web:/usr/share/nginx/html
-      - ./admin:/usr/share/nginx/html/admin
+      - ./admin:/usr/share/nginx/admin
       - /etc/letsencrypt:/etc/letsencrypt:ro
     depends_on:
       - api
