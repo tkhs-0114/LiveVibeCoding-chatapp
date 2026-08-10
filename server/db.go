@@ -33,9 +33,16 @@ func initDB() {
 		log.Fatalf("failed to migrate database: %v", err)
 	}
 
-	// 現状は単一ルーム運用のため、既定のルーム(ID=1)を用意する
-	if err := db.FirstOrCreate(&model.Room{}, model.Room{ID: 1, Name: "general"}).Error; err != nil {
-		log.Fatalf("failed to seed default room: %v", err)
+	// ルームを作成する
+	rooms := []model.Room{
+		{ID: 1, Name: "メイン"},
+		{ID: 2, Name: "ルーム02"},
+		{ID: 3, Name: "ルーム03"},
+	}
+	for _, room := range rooms {
+		if err := db.FirstOrCreate(&model.Room{}, model.Room{ID: room.ID}).Updates(room).Error; err != nil {
+			log.Fatalf("failed to seed default room: %v", err)
+		}
 	}
 
 	handler.DB = db
