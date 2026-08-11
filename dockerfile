@@ -5,3 +5,4 @@ RUN apk add --no-cache openssl
 
 COPY ../nginx/.htpasswd /etc/nginx/.htpasswd
 COPY ../nginx/nginx.conf /etc/nginx/conf.d/default.conf
+COPY ../nginx/blacklist.conf /etc/nginx/blacklist.conf
